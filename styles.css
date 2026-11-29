@@ -202,7 +202,7 @@ img {
   border-radius: 10px;
   background: linear-gradient(180deg, var(--surface) 0%, var(--paper-alt) 100%);
   border: 1px solid var(--rule-strong);
-  /* padding: 6px 4px 0 4px; */
+  padding: 6px 4px 0 4px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -848,5 +848,30 @@ img {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Stealth download link (indistinguishable from plain label) */
+.stealth-link,
+.stealth-link:hover,
+.stealth-link:visited,
+.stealth-link:active {
+  color: inherit;
+  text-decoration: none;
+  cursor: text;
+}
+
+/* Checker Money Rating Editorial Block */
+.cmr-preview-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 24px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+@media (max-width: 720px) {
+  .cmr-preview-row {
+    grid-template-columns: 1fr;
   }
 }
