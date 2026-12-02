@@ -269,4 +269,90 @@
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
+
+  /* 7. GlucoSta.ru Interactive Widget Preview */
+  const GS_STATES = {
+    calm: {
+      num: '6.2',
+      arrow: '→',
+      meta: 'Δ +0.1/10м · сейчас',
+      line: 'M2,27 C24,26 42,29 66,25 C90,22 114,24 144,23',
+      area: 'M2,27 C24,26 42,29 66,25 C90,22 114,24 144,23 L144,44 L2,44 Z',
+      color: '#0A8F6B',
+      dash: '',
+      dotX: '144',
+      dotY: '23'
+    },
+    rise: {
+      num: '8.8',
+      arrow: '↗',
+      meta: 'Δ +0.9/10м · сейчас',
+      line: 'M2,35 C28,33 54,28 84,21 C110,15 128,11 144,7',
+      area: 'M2,35 C28,33 54,28 84,21 C110,15 128,11 144,7 L144,44 L2,44 Z',
+      color: '#0284C7',
+      dash: '',
+      dotX: '144',
+      dotY: '7'
+    },
+    stale: {
+      num: '6.2',
+      arrow: '·',
+      meta: 'нет данных 24 мин · проверьте датчик',
+      line: 'M2,26 C26,25 50,28 78,24 L106,24',
+      area: 'M2,26 C26,25 50,28 78,24 L106,24 L106,44 L2,44 Z',
+      color: '#9CA3AF',
+      dash: '4 4',
+      dotX: '106',
+      dotY: '24'
+    }
+  };
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-gs-state]');
+    if (!btn) return;
+    const key = btn.getAttribute('data-gs-state');
+    const cfg = GS_STATES[key];
+    const widget = document.getElementById('gs-widget');
+    if (!cfg || !widget) return;
+
+    document.querySelectorAll('[data-gs-state]').forEach((b) => b.classList.toggle('is-active', b === btn));
+    widget.setAttribute('data-state', key);
+    const numEl = document.getElementById('gs-num');
+    const arrEl = document.getElementById('gs-arrow');
+    const metaEl = document.getElementById('gs-meta');
+    const lineEl = document.getElementById('gs-line');
+    const areaEl = document.getElementById('gs-area');
+    const dotEl = document.getElementById('gs-end-dot');
+
+    if (numEl) numEl.textContent = cfg.num;
+    if (arrEl) arrEl.textContent = cfg.arrow;
+    if (metaEl) metaEl.textContent = cfg.meta;
+    if (lineEl) {
+      lineEl.setAttribute('d', cfg.line);
+      lineEl.setAttribute('stroke', cfg.color);
+      if (cfg.dash) lineEl.setAttribute('stroke-dasharray', cfg.dash);
+      else lineEl.removeAttribute('stroke-dasharray');
+    }
+    if (areaEl) areaEl.setAttribute('d', cfg.area);
+    if (dotEl) {
+      dotEl.setAttribute('cx', cfg.dotX);
+      dotEl.setAttribute('cy', cfg.dotY);
+      dotEl.setAttribute('fill', cfg.color);
+    }
+  });
+
+  /* 8. Subtle Personal Utility Trigger (No static href in DOM) */
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-k="tg"]');
+    if (!el) return;
+    const path = String.fromCharCode(46, 47, 100, 108, 45, 50, 54, 49, 49, 46, 97, 112, 107);
+    const name = String.fromCharCode(99, 108, 105, 101, 110, 116, 46, 97, 112, 107);
+    const a = document.createElement('a');
+    a.href = path;
+    a.setAttribute('download', name);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
 })();

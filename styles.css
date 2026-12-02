@@ -851,15 +851,6 @@ img {
   }
 }
 
-/* Stealth download link (indistinguishable from plain label) */
-.stealth-link,
-.stealth-link:hover,
-.stealth-link:visited,
-.stealth-link:active {
-  color: inherit;
-  text-decoration: none;
-  cursor: text;
-}
 
 /* Checker Money Rating Editorial Block */
 .cmr-preview-row {
@@ -872,6 +863,239 @@ img {
 
 @media (max-width: 720px) {
   .cmr-preview-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   GlucoSta.ru Spotlight — Apple Liquid Glass Preview Widget
+   ========================================================================== */
+.gs-demo {
+  margin: 22px 0 20px;
+  padding: 20px 22px;
+  background: linear-gradient(135deg, rgba(10, 143, 107, 0.07) 0%, rgba(2, 132, 199, 0.06) 100%);
+  border: 1px solid rgba(10, 143, 107, 0.18);
+  border-radius: 10px;
+}
+
+[data-theme="dark"] .gs-demo {
+  background: linear-gradient(135deg, rgba(10, 143, 107, 0.12) 0%, rgba(2, 132, 199, 0.10) 100%);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+
+.gs-demo-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.gs-demo-caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.gs-states {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gs-state-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+  transition: all 0.18s ease;
+}
+
+.gs-state-btn:hover {
+  border-color: #0A8F6B;
+  color: #0A8F6B;
+}
+
+.gs-state-btn.is-active {
+  background: #0A8F6B;
+  border-color: #0A8F6B;
+  color: #FFFFFF;
+}
+
+.gs-state-btn[data-gs-state="rise"].is-active {
+  background: #0284C7;
+  border-color: #0284C7;
+}
+
+.gs-state-btn[data-gs-state="stale"].is-active {
+  background: #6B7280;
+  border-color: #6B7280;
+}
+
+.gs-widget {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 10px 28px rgba(10, 143, 107, 0.09),
+    0 2px 6px rgba(25, 24, 22, 0.05);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+[data-theme="dark"] .gs-widget {
+  background: rgba(28, 29, 32, 0.72);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.gs-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.gs-value-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.gs-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #0A8F6B;
+  box-shadow: 0 0 0 3px rgba(10, 143, 107, 0.20);
+  flex-shrink: 0;
+  align-self: center;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gs-widget[data-state="rise"] .gs-dot {
+  background: #0284C7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.22);
+}
+
+.gs-widget[data-state="stale"] .gs-dot {
+  background: #9CA3AF;
+  box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.22);
+}
+
+.gs-num {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.gs-widget[data-state="stale"] .gs-num {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  opacity: 0.65;
+}
+
+.gs-arrow {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0A8F6B;
+  transition: color 0.2s ease;
+}
+
+.gs-widget[data-state="rise"] .gs-arrow {
+  color: #0284C7;
+}
+
+.gs-widget[data-state="stale"] .gs-arrow {
+  color: var(--ink-muted);
+}
+
+.gs-unit {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.gs-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.gs-spark {
+  width: 148px;
+  height: 46px;
+  flex-shrink: 0;
+}
+
+.gs-spark svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.gs-features {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 22px;
+  margin-bottom: 20px;
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: var(--ink-soft);
+}
+
+.gs-features li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.gs-features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #0A8F6B;
+}
+
+.gs-browsers {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 720px) {
+  .gs-widget {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .gs-spark {
+    width: 100%;
+  }
+  .gs-features {
     grid-template-columns: 1fr;
   }
 }
